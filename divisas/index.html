@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitor USD/MXN | Tipo de Cambio en Tiempo Real - Saltillo, Coahuila</title>
+  <title>Monitor USD/MXN | Tipo de Cambio en Tiempo Real - Saltillo y Monterrey</title>
   <style>
     /* ==========================================================================
        VARIABLES Y TOKENS DE DISEÑO (DARK UI MODERNA)
@@ -188,6 +188,46 @@
       background: rgba(56, 189, 248, 0.12);
       color: var(--accent-sell);
       border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    /* Selector de Ciudad (Saltillo / Monterrey / Ambas) */
+    .city-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      padding: 0.3rem;
+      border-radius: var(--radius-md);
+      margin-top: 0.35rem;
+      width: fit-content;
+    }
+
+    .city-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .city-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .city-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.42);
+      color: var(--accent-sell);
+      font-weight: 700;
     }
 
     .header-subtitle {
@@ -690,6 +730,16 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
+    .city-pill-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-secondary);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+
     .best-badge {
       font-size: 0.7rem;
       font-weight: 700;
@@ -1095,11 +1145,33 @@
           </div>
           <h1 class="header-title">
             Tipo de Cambio Dólar (USD / MXN)
-            <span class="badge-city">Saltillo, Coahuila</span>
+            <span id="activeCityBadge" class="badge-city">Saltillo, Coahuila</span>
           </h1>
           <p class="header-subtitle">
             Monitoreo en tiempo real de compra y venta en centros cambiarios, banca comercial y referencia oficial Banxico.
           </p>
+
+          <!-- Selector de Plaza / Ciudad -->
+          <div class="city-switcher" role="group" aria-label="Seleccionar ciudad para consultar tipo de cambio">
+            <button type="button" class="city-btn active" data-city="saltillo">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              Saltillo, Coahuila
+            </button>
+            <button type="button" class="city-btn" data-city="monterrey">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              Monterrey, Nuevo León
+            </button>
+            <button type="button" class="city-btn" data-city="both">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+              </svg>
+              Ambas Ciudades
+            </button>
+          </div>
         </div>
 
         <div class="header-actions">
@@ -1241,15 +1313,15 @@
     <!-- ======================================================================
          COTIZACIONES POR LUGAR Y UBICACIÓN EN SALTILLO, COAHUILA
          ====================================================================== -->
-    <section aria-label="Cotizaciones en Saltillo, Coahuila">
+    <section aria-label="Cotizaciones por ciudad">
       <div class="section-header">
         <div class="section-title-block">
-          <h2>Cotizaciones por Lugar y Ubicación en Saltillo</h2>
+          <h2 id="placesSectionTitle">Cotizaciones por Lugar y Ubicación en Saltillo, Coahuila</h2>
           <p>Compara precios de compra (te compran dólares) y venta (te venden dólares) por establecimiento.</p>
         </div>
 
         <div class="filter-toolbar">
-          <button type="button" class="filter-btn active" data-filter="all">Todos (7)</button>
+          <button type="button" id="filterAllBtn" class="filter-btn active" data-filter="all">Todos (7)</button>
           <button type="button" class="filter-btn" data-filter="cambiario">Centros Cambiarios</button>
           <button type="button" class="filter-btn" data-filter="banco">Bancos / Oficial</button>
 
@@ -1272,8 +1344,8 @@
     <section class="charts-section" aria-label="Gráficos históricos de tendencia">
       <div class="section-header">
         <div class="section-title-block">
-          <h2>Gráficos de Tendencia Histórica (USD / MXN)</h2>
-          <p>Evolución del tipo de cambio promedio en Saltillo y referencia Banxico por semana y por mes.</p>
+          <h2 id="chartsSectionTitle">Gráficos de Tendencia Histórica — Saltillo, Coahuila (USD / MXN)</h2>
+          <p id="chartsSectionDesc">Evolución del tipo de cambio promedio en Saltillo y referencia Banxico por semana y por mes.</p>
         </div>
       </div>
 
@@ -1364,17 +1436,17 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
             </svg>
-            Plaza Saltillo, Coahuila
+            Plazas Saltillo, Coah. y Monterrey, N.L.
           </h4>
-          <p>Diferenciales de ventanilla estimados con base en centros cambiarios autorizados y sucursales bancarias en Zona Centro y Norte de Saltillo.</p>
+          <p>Diferenciales de ventanilla estimados con base en centros cambiarios autorizados y sucursales bancarias en Zona Metropolitana de Saltillo y Monterrey.</p>
         </div>
       </div>
 
       <div class="legal-footer">
         <p>
-          <strong>Leyenda de Variación de Precios:</strong> Los precios de compra y venta exhibidos en este portal son únicamente de referencia informativa y <strong>pueden variar</strong> en tiempo real sin previo aviso dependiendo de la ventanilla, horario bancario, condiciones del mercado cambiario y disponibilidad física de divisas en cada sucursal de Saltillo, Coahuila.
+          <strong>Leyenda de Variación de Precios:</strong> Los precios de compra y venta exhibidos en este portal son únicamente de referencia informativa y <strong>pueden variar</strong> en tiempo real sin previo aviso dependiendo de la ventanilla, horario bancario, condiciones del mercado cambiario y disponibilidad física de divisas en cada sucursal de Saltillo, Coahuila y Monterrey, Nuevo León.
         </p>
-        <p>© 2026 Monitor Cambiario Saltillo • Desarrollado en HTML5, CSS3 y JavaScript Vanilla.</p>
+        <p>© 2026 Monitor Cambiario Saltillo &amp; Monterrey • Desarrollado en HTML5, CSS3 y JavaScript Vanilla.</p>
       </div>
     </footer>
   </div>
@@ -1390,151 +1462,304 @@
       "use strict";
 
       /* ----------------------------------------------------------------------
-         1. CONFIGURACIÓN Y DATOS BASE DE SALTILLO, COAHUILA Y BANXICO (DIC 2026)
+         1. CONFIGURACIÓN Y DATOS BASE DE SALTILLO, MONTERREY Y BANXICO (DIC 2026)
          ---------------------------------------------------------------------- */
       const BASE_BANXICO = {
-        fix: 19.75,
-        spot: 19.80
+        fix: 19.82,
+        spot: 19.88
       };
 
-      // Catálogo de lugares en Saltillo, Coahuila con diferenciales realistas respecto a Spot
-      const SALTILLO_PLACES = [
-        {
-          id: "banxico",
-          name: "Banco de México (Banxico - FIX / Interbancario)",
-          category: "banco",
-          badgeText: "Oficial Nacional",
-          location: "Referencia Oficial Nacional • Sistema de Información Económica (SIE)",
-          schedule: "Lunes a Viernes • Publicación DOF 12:00 hrs",
-          buySpread: -0.05,  // FIX $19.75
-          sellSpread: 0.00,  // Cierre $19.80
-          isOfficial: true,
-          mapQuery: "https://www.banxico.org.mx/tipcamb/main.do?page=tip&idioma=sp"
+      const CITY_METADATA = {
+        saltillo: {
+          label: "Saltillo, Coahuila",
+          shortLabel: "Saltillo, Coah.",
+          buyOffset: 0.00,
+          sellOffset: 0.00
         },
-        {
-          id: "al-cambio",
-          name: "Al Cambio (Centro Cambiario)",
-          category: "cambiario",
-          badgeText: "Centro Cambiario",
-          location: "Blvrd. Gral. Francisco Coss 542, Zona Centro, 25000 Saltillo, Coah.",
-          schedule: "Lun - Sáb: 9:00 a 19:00 hrs",
-          buySpread: -0.35,  // ~$19.45
-          sellSpread: 0.25,  // ~$20.05
-          isOfficial: false,
-          mapQuery: "https://www.google.com/maps/search/?api=1&query=Blvrd.+Gral.+Francisco+Coss+542+Zona+Centro+Saltillo+Coahuila"
+        monterrey: {
+          label: "Monterrey, Nuevo León",
+          shortLabel: "Monterrey, N.L.",
+          // En Monterrey los centros cambiarios suelen tener mayor liquidez y spreads ligeramente más competitivos
+          buyOffset: 0.07,
+          sellOffset: -0.06
         },
-        {
-          id: "coin",
-          name: "Centro Cambiario Coin",
-          category: "cambiario",
-          badgeText: "Centro Cambiario",
-          location: "Calle Manuel Acuña 167, Zona Centro, 25000 Saltillo, Coah.",
-          schedule: "Lun - Sáb: 9:00 a 18:30 hrs",
-          buySpread: -0.38,  // ~$19.42
-          sellSpread: 0.28,  // ~$20.08
-          isOfficial: false,
-          mapQuery: "https://www.google.com/maps/search/?api=1&query=Calle+Manuel+Acuna+167+Zona+Centro+Saltillo+Coahuila"
-        },
-        {
-          id: "dollarex",
-          name: "Dollarex Centro Cambiario Saltillo",
-          category: "cambiario",
-          badgeText: "Centro Cambiario",
-          location: "Calle Gral. Manuel Pérez Treviño 328, Zona Centro, 25000 Saltillo, Coah.",
-          schedule: "Lun - Sáb: 9:00 a 19:00 hrs",
-          buySpread: -0.40,  // ~$19.40
-          sellSpread: 0.30,  // ~$20.10
-          isOfficial: false,
-          mapQuery: "https://www.google.com/maps/search/?api=1&query=Calle+Gral.+Manuel+Perez+Trevino+328+Zona+Centro+Saltillo+Coahuila"
-        },
-        {
-          id: "eurous",
-          name: "Centro Cambiario Eurous",
-          category: "cambiario",
-          badgeText: "Centro Cambiario",
-          location: "Blvd. Moctezuma 1625, Los Pinos 4to Sector, 25198 Saltillo, Coah.",
-          schedule: "Lun - Sáb: 9:30 a 19:00 hrs",
-          buySpread: -0.37,  // ~$19.43
-          sellSpread: 0.27,  // ~$20.07
-          isOfficial: false,
-          mapQuery: "https://www.google.com/maps/search/?api=1&query=Blvd.+Moctezuma+1625+Los+Pinos+Saltillo+Coahuila"
-        },
-        {
-          id: "scotiabank",
-          name: "Scotiabank Inverlat (Sucursal Centro)",
-          category: "banco",
-          badgeText: "Banca Comercial",
-          location: "Blvrd. Francisco Coss 690, Zona Centro, 25000 Saltillo, Coah.",
-          schedule: "Lun - Vie: 8:30 a 16:00 hrs",
-          buySpread: -0.85,  // ~$18.95
-          sellSpread: 0.55,  // ~$20.35
-          isOfficial: false,
-          mapQuery: "https://www.google.com/maps/search/?api=1&query=Blvrd.+Francisco+Coss+690+Zona+Centro+Saltillo+Coahuila"
-        },
-        {
-          id: "bbva-banamex",
-          name: "BBVA / Citibanamex (Referencia Bancaria Saltillo)",
-          category: "banco",
-          badgeText: "Banca Comercial",
-          location: "Blvd. Venustiano Carranza, Col. República, 25280 Saltillo, Coah.",
-          schedule: "Lun - Vie: 8:30 a 16:00 hrs (Ventanilla)",
-          buySpread: -0.92,  // ~$18.88
-          sellSpread: 0.58,  // ~$20.38
-          isOfficial: false,
-          mapQuery: "https://www.google.com/maps/search/?api=1&query=Blvd.+Venustiano+Carranza+Republica+Saltillo+Coahuila"
+        both: {
+          label: "Saltillo, Coah. y Monterrey, N.L.",
+          shortLabel: "Saltillo y Monterrey",
+          buyOffset: 0.04,
+          sellOffset: -0.03
         }
-      ];
+      };
 
-      // Datos Históricos Realistas 2026 (Banxico + Promedio Ventanilla Saltillo)
-      const HISTORICAL_DATA = {
+      // Catálogo de lugares por ciudad con diferenciales realistas respecto a Spot
+      const PLACES_BY_CITY = {
+        saltillo: [
+          {
+            id: "banxico-slw",
+            city: "saltillo",
+            cityTag: "Nacional",
+            name: "Banco de México (Banxico - FIX / Interbancario)",
+            category: "banco",
+            badgeText: "Oficial Nacional",
+            location: "Referencia Oficial Nacional • Sistema de Información Económica (SIE)",
+            schedule: "Lunes a Viernes • Publicación DOF 12:00 hrs",
+            buySpread: -0.06,
+            sellSpread: 0.00,
+            isOfficial: true,
+            mapQuery: "https://www.banxico.org.mx/tipcamb/main.do?page=tip&idioma=sp"
+          },
+          {
+            id: "al-cambio",
+            city: "saltillo",
+            cityTag: "Saltillo, Coah.",
+            name: "Al Cambio (Centro Cambiario)",
+            category: "cambiario",
+            badgeText: "Centro Cambiario",
+            location: "Blvrd. Gral. Francisco Coss 542, Zona Centro, 25000 Saltillo, Coah.",
+            schedule: "Lun - Sáb: 9:00 a 19:00 hrs",
+            buySpread: -0.36,
+            sellSpread: 0.24,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Blvrd.+Gral.+Francisco+Coss+542+Zona+Centro+Saltillo+Coahuila"
+          },
+          {
+            id: "coin",
+            city: "saltillo",
+            cityTag: "Saltillo, Coah.",
+            name: "Centro Cambiario Coin",
+            category: "cambiario",
+            badgeText: "Centro Cambiario",
+            location: "Calle Manuel Acuña 167, Zona Centro, 25000 Saltillo, Coah.",
+            schedule: "Lun - Sáb: 9:00 a 18:30 hrs",
+            buySpread: -0.39,
+            sellSpread: 0.27,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Calle+Manuel+Acuna+167+Zona+Centro+Saltillo+Coahuila"
+          },
+          {
+            id: "dollarex",
+            city: "saltillo",
+            cityTag: "Saltillo, Coah.",
+            name: "Dollarex Centro Cambiario Saltillo",
+            category: "cambiario",
+            badgeText: "Centro Cambiario",
+            location: "Calle Gral. Manuel Pérez Treviño 328, Zona Centro, 25000 Saltillo, Coah.",
+            schedule: "Lun - Sáb: 9:00 a 19:00 hrs",
+            buySpread: -0.41,
+            sellSpread: 0.29,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Calle+Gral.+Manuel+Perez+Trevino+328+Zona+Centro+Saltillo+Coahuila"
+          },
+          {
+            id: "eurous",
+            city: "saltillo",
+            cityTag: "Saltillo, Coah.",
+            name: "Centro Cambiario Eurous",
+            category: "cambiario",
+            badgeText: "Centro Cambiario",
+            location: "Blvd. Moctezuma 1625, Los Pinos 4to Sector, 25198 Saltillo, Coah.",
+            schedule: "Lun - Sáb: 9:30 a 19:00 hrs",
+            buySpread: -0.38,
+            sellSpread: 0.26,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Blvd.+Moctezuma+1625+Los+Pinos+Saltillo+Coahuila"
+          },
+          {
+            id: "regio-divisas-slw",
+            city: "saltillo",
+            cityTag: "Saltillo, Coah.",
+            name: "Regio Divisas Saltillo",
+            category: "cambiario",
+            badgeText: "Centro Cambiario",
+            location: "Blvd. Luis Donaldo Colosio 555, Valle Real, 25205 Saltillo, Coah.",
+            schedule: "Lun - Sáb: 9:00 a 19:00 hrs",
+            buySpread: -0.35,
+            sellSpread: 0.23,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Blvd.+Luis+Donaldo+Colosio+555+Valle+Real+Saltillo+Coahuila"
+          },
+          {
+            id: "bancos-slw",
+            city: "saltillo",
+            cityTag: "Saltillo, Coah.",
+            name: "Bancos Plaza Saltillo (BBVA / Scotiabank)",
+            category: "banco",
+            badgeText: "Banca Comercial",
+            location: "Blvd. Venustiano Carranza, Col. República, 25280 Saltillo, Coah.",
+            schedule: "Lun - Vie: 8:30 a 16:00 hrs (Ventanilla)",
+            buySpread: -0.88,
+            sellSpread: 0.56,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Blvd.+Venustiano+Carranza+Republica+Saltillo+Coahuila"
+          }
+        ],
+
+        monterrey: [
+          {
+            id: "banxico-mty",
+            city: "monterrey",
+            cityTag: "Nacional",
+            name: "Banco de México (Banxico - FIX / Interbancario)",
+            category: "banco",
+            badgeText: "Oficial Nacional",
+            location: "Referencia Oficial Nacional • Sistema de Información Económica (SIE)",
+            schedule: "Lunes a Viernes • Publicación DOF 12:00 hrs",
+            buySpread: -0.06,
+            sellSpread: 0.00,
+            isOfficial: true,
+            mapQuery: "https://www.banxico.org.mx/tipcamb/main.do?page=tip&idioma=sp"
+          },
+          {
+            id: "san-jorge-mty",
+            city: "monterrey",
+            cityTag: "Monterrey, N.L.",
+            name: "Divisas San Jorge - Matriz Cuauhtémoc",
+            category: "cambiario",
+            badgeText: "Centro Cambiario",
+            location: "Av. Cuauhtémoc 455 Nte, Centro, 64000 Monterrey, N.L.",
+            schedule: "Lun - Sáb: 8:30 a 20:00 hrs • Dom: 10:00 a 17:00 hrs",
+            buySpread: -0.26,
+            sellSpread: 0.16,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Av.+Cuauhtemoc+455+Nte+Centro+Monterrey+Nuevo+Leon"
+          },
+          {
+            id: "dimesa-valle",
+            city: "monterrey",
+            cityTag: "Monterrey / SPGG",
+            name: "Dimesa - Sucursal Valle",
+            category: "cambiario",
+            badgeText: "Centro Cambiario",
+            location: "Av. José Vasconcelos 735-2, Del Valle, 66220 San Pedro Garza García / Monterrey, N.L.",
+            schedule: "Lun - Sáb: 9:00 a 19:30 hrs",
+            buySpread: -0.28,
+            sellSpread: 0.18,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Av.+Jose+Vasconcelos+735+Del+Valle+San+Pedro+Garza+Garcia+Nuevo+Leon"
+          },
+          {
+            id: "regio-divisas-nuevo-sur",
+            city: "monterrey",
+            cityTag: "Monterrey, N.L.",
+            name: "Regio Divisas - Nuevo Sur",
+            category: "cambiario",
+            badgeText: "Centro Cambiario",
+            location: "Av. Revolución 2703, Ladrillera, 64830 Monterrey, N.L.",
+            schedule: "Lun - Dom: 9:30 a 20:30 hrs",
+            buySpread: -0.30,
+            sellSpread: 0.19,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Av.+Revolucion+2703+Ladrillera+Monterrey+Nuevo+Leon"
+          },
+          {
+            id: "divisas-24-7-mty",
+            city: "monterrey",
+            cityTag: "Monterrey, N.L.",
+            name: "Divisas 24-7 Money Exchange",
+            category: "cambiario",
+            badgeText: "Centro Cambiario",
+            location: "Av. Venustiano Carranza 699 Sur, Centro, 64000 Monterrey, N.L.",
+            schedule: "Abierto 24 Horas • Lunes a Domingo",
+            buySpread: -0.32,
+            sellSpread: 0.21,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Av.+Venustiano+Carranza+699+Sur+Centro+Monterrey+Nuevo+Leon"
+          },
+          {
+            id: "premier-cumbres",
+            city: "monterrey",
+            cityTag: "Monterrey, N.L.",
+            name: "Premier Money Exchange - Cumbres",
+            category: "cambiario",
+            badgeText: "Centro Cambiario",
+            location: "Av. Paseo de los Leones 2330, Cumbres 2do Sector, 64610 Monterrey, N.L.",
+            schedule: "Lun - Sáb: 9:00 a 19:30 hrs",
+            buySpread: -0.29,
+            sellSpread: 0.20,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Av.+Paseo+de+los+Leones+2330+Cumbres+Monterrey+Nuevo+Leon"
+          },
+          {
+            id: "la-rioja-san-jeronimo",
+            city: "monterrey",
+            cityTag: "Monterrey, N.L.",
+            name: "Divisas La Rioja - Gonzalitos / San Jerónimo",
+            category: "cambiario",
+            badgeText: "Centro Cambiario",
+            location: "Av. Anillo Periférico / Colinas de San Jerónimo, 64630 Monterrey, N.L.",
+            schedule: "Lun - Sáb: 9:00 a 19:00 hrs",
+            buySpread: -0.27,
+            sellSpread: 0.17,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Colinas+de+San+Jeronimo+Monterrey+Nuevo+Leon"
+          },
+          {
+            id: "bancos-mty",
+            city: "monterrey",
+            cityTag: "Monterrey, N.L.",
+            name: "Bancos Área Metropolitana Monterrey (BBVA / Banorte)",
+            category: "banco",
+            badgeText: "Banca Comercial",
+            location: "Av. Constitución / Valle Oriente, Monterrey, N.L.",
+            schedule: "Lun - Vie: 8:30 a 16:00 hrs (Ventanilla)",
+            buySpread: -0.85,
+            sellSpread: 0.52,
+            isOfficial: false,
+            mapQuery: "https://www.google.com/maps/search/?api=1&query=Av.+Constitucion+Valle+Oriente+Monterrey+Nuevo+Leon"
+          }
+        ]
+      };
+
+      // Datos Históricos Base 2026 (Banxico + Promedio Ventanilla)
+      const BASE_HISTORICAL_DATA = {
         buy: {
           week: [
-            { label: "02 Dic", fullDate: "Miércoles 02 Dic 2026", value: 19.32 },
-            { label: "03 Dic", fullDate: "Jueves 03 Dic 2026", value: 19.38 },
-            { label: "04 Dic", fullDate: "Viernes 04 Dic 2026", value: 19.44 },
-            { label: "07 Dic", fullDate: "Lunes 07 Dic 2026", value: 19.51 },
-            { label: "08 Dic", fullDate: "Martes 08 Dic 2026", value: 19.47 },
-            { label: "09 Dic", fullDate: "Miércoles 09 Dic 2026", value: 19.42 },
-            { label: "10 Dic", fullDate: "Jueves 10 Dic 2026 (Hoy)", value: 19.45 }
+            { label: "02 Dic", fullDate: "Miércoles 02 Dic 2026", value: 19.38 },
+            { label: "03 Dic", fullDate: "Jueves 03 Dic 2026", value: 19.44 },
+            { label: "04 Dic", fullDate: "Viernes 04 Dic 2026", value: 19.50 },
+            { label: "07 Dic", fullDate: "Lunes 07 Dic 2026", value: 19.56 },
+            { label: "08 Dic", fullDate: "Martes 08 Dic 2026", value: 19.52 },
+            { label: "09 Dic", fullDate: "Miércoles 09 Dic 2026", value: 19.48 },
+            { label: "10 Dic", fullDate: "Jueves 10 Dic 2026 (Hoy)", value: 19.50 }
           ],
           month: [
-            { label: "Ene", fullDate: "Enero 2026 (Cierre)", value: 17.65 },
-            { label: "Feb", fullDate: "Febrero 2026 (Cierre)", value: 17.82 },
-            { label: "Mar", fullDate: "Marzo 2026 (Cierre)", value: 18.04 },
-            { label: "Abr", fullDate: "Abril 2026 (Cierre)", value: 18.25 },
-            { label: "May", fullDate: "Mayo 2026 (Cierre)", value: 18.48 },
-            { label: "Jun", fullDate: "Junio 2026 (Cierre)", value: 18.72 },
-            { label: "Jul", fullDate: "Julio 2026 (Cierre)", value: 18.90 },
-            { label: "Ago", fullDate: "Agosto 2026 (Cierre)", value: 19.08 },
-            { label: "Sep", fullDate: "Septiembre 2026 (Cierre)", value: 19.22 },
-            { label: "Oct", fullDate: "Octubre 2026 (Cierre)", value: 19.34 },
-            { label: "Nov", fullDate: "Noviembre 2026 (Cierre)", value: 19.40 },
-            { label: "Dic", fullDate: "Diciembre 2026 (Actual)", value: 19.45 }
+            { label: "Ene", fullDate: "Enero 2026 (Cierre)", value: 17.70 },
+            { label: "Feb", fullDate: "Febrero 2026 (Cierre)", value: 17.88 },
+            { label: "Mar", fullDate: "Marzo 2026 (Cierre)", value: 18.10 },
+            { label: "Abr", fullDate: "Abril 2026 (Cierre)", value: 18.30 },
+            { label: "May", fullDate: "Mayo 2026 (Cierre)", value: 18.54 },
+            { label: "Jun", fullDate: "Junio 2026 (Cierre)", value: 18.78 },
+            { label: "Jul", fullDate: "Julio 2026 (Cierre)", value: 18.96 },
+            { label: "Ago", fullDate: "Agosto 2026 (Cierre)", value: 19.14 },
+            { label: "Sep", fullDate: "Septiembre 2026 (Cierre)", value: 19.28 },
+            { label: "Oct", fullDate: "Octubre 2026 (Cierre)", value: 19.40 },
+            { label: "Nov", fullDate: "Noviembre 2026 (Cierre)", value: 19.46 },
+            { label: "Dic", fullDate: "Diciembre 2026 (Actual)", value: 19.50 }
           ]
         },
         sell: {
           week: [
-            { label: "02 Dic", fullDate: "Miércoles 02 Dic 2026", value: 19.94 },
-            { label: "03 Dic", fullDate: "Jueves 03 Dic 2026", value: 20.01 },
-            { label: "04 Dic", fullDate: "Viernes 04 Dic 2026", value: 20.09 },
-            { label: "07 Dic", fullDate: "Lunes 07 Dic 2026", value: 20.16 },
-            { label: "08 Dic", fullDate: "Martes 08 Dic 2026", value: 20.11 },
-            { label: "09 Dic", fullDate: "Miércoles 09 Dic 2026", value: 20.03 },
-            { label: "10 Dic", fullDate: "Jueves 10 Dic 2026 (Hoy)", value: 20.05 }
+            { label: "02 Dic", fullDate: "Miércoles 02 Dic 2026", value: 20.00 },
+            { label: "03 Dic", fullDate: "Jueves 03 Dic 2026", value: 20.07 },
+            { label: "04 Dic", fullDate: "Viernes 04 Dic 2026", value: 20.14 },
+            { label: "07 Dic", fullDate: "Lunes 07 Dic 2026", value: 20.20 },
+            { label: "08 Dic", fullDate: "Martes 08 Dic 2026", value: 20.16 },
+            { label: "09 Dic", fullDate: "Miércoles 09 Dic 2026", value: 20.10 },
+            { label: "10 Dic", fullDate: "Jueves 10 Dic 2026 (Hoy)", value: 20.13 }
           ],
           month: [
-            { label: "Ene", fullDate: "Enero 2026 (Cierre)", value: 18.24 },
-            { label: "Feb", fullDate: "Febrero 2026 (Cierre)", value: 18.42 },
-            { label: "Mar", fullDate: "Marzo 2026 (Cierre)", value: 18.65 },
-            { label: "Abr", fullDate: "Abril 2026 (Cierre)", value: 18.88 },
-            { label: "May", fullDate: "Mayo 2026 (Cierre)", value: 19.12 },
-            { label: "Jun", fullDate: "Junio 2026 (Cierre)", value: 19.35 },
-            { label: "Jul", fullDate: "Julio 2026 (Cierre)", value: 19.54 },
-            { label: "Ago", fullDate: "Agosto 2026 (Cierre)", value: 19.72 },
-            { label: "Sep", fullDate: "Septiembre 2026 (Cierre)", value: 19.86 },
-            { label: "Oct", fullDate: "Octubre 2026 (Cierre)", value: 19.96 },
-            { label: "Nov", fullDate: "Noviembre 2026 (Cierre)", value: 20.02 },
-            { label: "Dic", fullDate: "Diciembre 2026 (Actual)", value: 20.05 }
+            { label: "Ene", fullDate: "Enero 2026 (Cierre)", value: 18.30 },
+            { label: "Feb", fullDate: "Febrero 2026 (Cierre)", value: 18.48 },
+            { label: "Mar", fullDate: "Marzo 2026 (Cierre)", value: 18.70 },
+            { label: "Abr", fullDate: "Abril 2026 (Cierre)", value: 18.94 },
+            { label: "May", fullDate: "Mayo 2026 (Cierre)", value: 19.18 },
+            { label: "Jun", fullDate: "Junio 2026 (Cierre)", value: 19.40 },
+            { label: "Jul", fullDate: "Julio 2026 (Cierre)", value: 19.60 },
+            { label: "Ago", fullDate: "Agosto 2026 (Cierre)", value: 19.78 },
+            { label: "Sep", fullDate: "Septiembre 2026 (Cierre)", value: 19.92 },
+            { label: "Oct", fullDate: "Octubre 2026 (Cierre)", value: 20.02 },
+            { label: "Nov", fullDate: "Noviembre 2026 (Cierre)", value: 20.08 },
+            { label: "Dic", fullDate: "Diciembre 2026 (Actual)", value: 20.13 }
           ]
         }
       };
@@ -1543,13 +1768,15 @@
          2. ESTADO GLOBAL DE LA APLICACIÓN
          ---------------------------------------------------------------------- */
       const state = {
+        selectedCity: "saltillo", // "saltillo" | "monterrey" | "both"
         spotRate: BASE_BANXICO.spot,
         fixRate: BASE_BANXICO.fix,
         isLiveConnected: false,
-        sourceName: "Banxico FIX / Referencia Saltillo",
+        sourceName: "Banxico FIX / Referencia Regional",
         currentFilter: "all",
         currentSort: "default",
         computedPlaces: [],
+        activeHistorical: JSON.parse(JSON.stringify(BASE_HISTORICAL_DATA)),
         chartPeriods: {
           buy: "week",
           sell: "week"
@@ -1563,6 +1790,9 @@
       const dom = {
         liveStatusPill: document.getElementById("liveStatusPill"),
         liveStatusText: document.getElementById("liveStatusText"),
+        activeCityBadge: document.getElementById("activeCityBadge"),
+        cityBtns: document.querySelectorAll(".city-btn"),
+
         btnRefresh: document.getElementById("btnRefresh"),
         autoRefreshCheck: document.getElementById("autoRefreshCheck"),
         lastUpdatedText: document.getElementById("lastUpdatedText"),
@@ -1580,10 +1810,14 @@
         btnSwapCalc: document.getElementById("btnSwapCalc"),
         calcRateSelect: document.getElementById("calcRateSelect"),
 
+        placesSectionTitle: document.getElementById("placesSectionTitle"),
+        filterAllBtn: document.getElementById("filterAllBtn"),
         placesGrid: document.getElementById("placesGrid"),
         filterBtns: document.querySelectorAll(".filter-btn"),
         sortSelect: document.getElementById("sortSelect"),
 
+        chartsSectionTitle: document.getElementById("chartsSectionTitle"),
+        chartsSectionDesc: document.getElementById("chartsSectionDesc"),
         tabBtns: document.querySelectorAll(".tab-btn"),
         buyChartSubtitle: document.getElementById("buyChartSubtitle"),
         sellChartSubtitle: document.getElementById("sellChartSubtitle"),
@@ -1667,13 +1901,11 @@
         }
 
         if (fetchedRate !== null) {
-          // Combinamos la oscilación en vivo con la referencia Banxico
-          // Si la API devuelve una tasa interbancaria activa, aplicamos micro-ajuste en tiempo real
+          // Combinamos la oscilación en vivo con la referencia Banxico vigente ($19.80 - $19.99)
           const microJitter = manualTrigger ? (Math.random() - 0.5) * 0.012 : 0;
-          // Ponderación suave para mantener coherencia con mercado mexicano
           const blendedSpot = Number(((fetchedRate * 0.35) + (BASE_BANXICO.spot * 0.65) + microJitter).toFixed(4));
           state.spotRate = blendedSpot;
-          state.fixRate = Number((blendedSpot - 0.05).toFixed(4));
+          state.fixRate = Number((blendedSpot - 0.06).toFixed(4));
           state.isLiveConnected = true;
           state.sourceName = usedSource;
 
@@ -1691,13 +1923,7 @@
           dom.liveStatusText.textContent = "Referencia Oficial Banxico";
         }
 
-        recalculatePlaces();
-        updateKPIs();
-        populateCalculatorOptions();
-        recalculateFromUsd();
-        renderPlaces();
-        syncLatestHistoricalPoint();
-        drawAllCharts();
+        refreshCityView();
 
         dom.lastUpdatedText.textContent = formatTimestamp(new Date());
         dom.sourceFeedText.textContent = state.sourceName;
@@ -1711,10 +1937,23 @@
       }
 
       /* ----------------------------------------------------------------------
-         6. CÁLCULO DE PRECIOS POR LUGAR EN SALTILLO Y KPIS
+         6. CÁLCULO DE PRECIOS POR CIUDAD (SALTILLO / MONTERREY / AMBAS)
          ---------------------------------------------------------------------- */
+      function getRawPlacesForSelectedCity() {
+        if (state.selectedCity === "saltillo") {
+          return PLACES_BY_CITY.saltillo;
+        }
+        if (state.selectedCity === "monterrey") {
+          return PLACES_BY_CITY.monterrey;
+        }
+        // En modo "both" unimos ambas plazas evitando duplicar la tarjeta de Banxico oficial
+        const mtyWithoutDuplicateBanxico = PLACES_BY_CITY.monterrey.filter((p) => !p.isOfficial);
+        return [...PLACES_BY_CITY.saltillo, ...mtyWithoutDuplicateBanxico];
+      }
+
       function recalculatePlaces() {
-        state.computedPlaces = SALTILLO_PLACES.map((place) => {
+        const rawList = getRawPlacesForSelectedCity();
+        state.computedPlaces = rawList.map((place) => {
           const buy = Number((state.spotRate + place.buySpread).toFixed(2));
           const sell = Number((state.spotRate + place.sellSpread).toFixed(2));
           return {
@@ -1729,7 +1968,6 @@
         dom.kpiFix.textContent = formatMXN(state.fixRate);
         dom.kpiSpot.textContent = formatMXN(state.spotRate);
 
-        // Excluir Banxico oficial al buscar la mejor ventanilla comercial en Saltillo
         const localBranches = state.computedPlaces.filter((p) => !p.isOfficial);
 
         const bestBuyObj = localBranches.reduce((best, curr) =>
@@ -1741,29 +1979,63 @@
         , localBranches[0]);
 
         dom.kpiBestBuy.textContent = formatMXN(bestBuyObj.buyPrice);
-        dom.kpiBestBuyPlace.textContent = bestBuyObj.name.split("(")[0].trim();
+        dom.kpiBestBuyPlace.textContent = `${bestBuyObj.name.split("(")[0].trim()} (${bestBuyObj.cityTag})`;
 
         dom.kpiBestSell.textContent = formatMXN(bestSellObj.sellPrice);
-        dom.kpiBestSellPlace.textContent = bestSellObj.name.split("(")[0].trim();
+        dom.kpiBestSellPlace.textContent = `${bestSellObj.name.split("(")[0].trim()} (${bestSellObj.cityTag})`;
       }
 
-      function syncLatestHistoricalPoint() {
-        const localBranches = state.computedPlaces.filter((p) => p.category === "cambiario");
-        const avgBuy = localBranches.reduce((acc, p) => acc + p.buyPrice, 0) / localBranches.length;
-        const avgSell = localBranches.reduce((acc, p) => acc + p.sellPrice, 0) / localBranches.length;
+      function syncHistoricalSeriesForCity() {
+        const meta = CITY_METADATA[state.selectedCity];
+        const cloned = JSON.parse(JSON.stringify(BASE_HISTORICAL_DATA));
 
-        const cleanBuy = Number(avgBuy.toFixed(2));
-        const cleanSell = Number(avgSell.toFixed(2));
+        ["week", "month"].forEach((period) => {
+          cloned.buy[period].forEach((pt) => {
+            pt.value = Number((pt.value + meta.buyOffset).toFixed(2));
+          });
+          cloned.sell[period].forEach((pt) => {
+            pt.value = Number((pt.value + meta.sellOffset).toFixed(2));
+          });
+        });
 
-        HISTORICAL_DATA.buy.week[HISTORICAL_DATA.buy.week.length - 1].value = cleanBuy;
-        HISTORICAL_DATA.buy.month[HISTORICAL_DATA.buy.month.length - 1].value = cleanBuy;
+        // Sincronizar el último punto histórico ("Hoy / Actual") con el promedio real calculado de la ciudad
+        const cambiarios = state.computedPlaces.filter((p) => p.category === "cambiario");
+        if (cambiarios.length > 0) {
+          const avgBuy = Number((cambiarios.reduce((acc, p) => acc + p.buyPrice, 0) / cambiarios.length).toFixed(2));
+          const avgSell = Number((cambiarios.reduce((acc, p) => acc + p.sellPrice, 0) / cambiarios.length).toFixed(2));
 
-        HISTORICAL_DATA.sell.week[HISTORICAL_DATA.sell.week.length - 1].value = cleanSell;
-        HISTORICAL_DATA.sell.month[HISTORICAL_DATA.sell.month.length - 1].value = cleanSell;
+          cloned.buy.week[cloned.buy.week.length - 1].value = avgBuy;
+          cloned.buy.month[cloned.buy.month.length - 1].value = avgBuy;
+
+          cloned.sell.week[cloned.sell.week.length - 1].value = avgSell;
+          cloned.sell.month[cloned.sell.month.length - 1].value = avgSell;
+        }
+
+        state.activeHistorical = cloned;
+      }
+
+      function refreshCityView() {
+        const meta = CITY_METADATA[state.selectedCity];
+
+        // Actualizar encabezados y etiquetas dinámicas de ciudad
+        dom.activeCityBadge.textContent = meta.label;
+        dom.placesSectionTitle.textContent = `Cotizaciones por Lugar y Ubicación en ${meta.label}`;
+        dom.chartsSectionTitle.textContent = `Gráficos de Tendencia Histórica — ${meta.label} (USD / MXN)`;
+        dom.chartsSectionDesc.textContent = `Evolución del tipo de cambio promedio en ${meta.shortLabel} y referencia Banxico por semana y por mes.`;
+
+        recalculatePlaces();
+        dom.filterAllBtn.textContent = `Todos (${state.computedPlaces.length})`;
+
+        updateKPIs();
+        populateCalculatorOptions();
+        recalculateFromUsd();
+        renderPlaces();
+        syncHistoricalSeriesForCity();
+        drawAllCharts();
       }
 
       /* ----------------------------------------------------------------------
-         7. RENDERIZADO DE TARJETAS DE LUGARES EN SALTILLO
+         7. RENDERIZADO DE TARJETAS DE LUGARES POR CIUDAD
          ---------------------------------------------------------------------- */
       function renderPlaces() {
         let list = [...state.computedPlaces];
@@ -1799,12 +2071,18 @@
           }
 
           const tagClass = place.isOfficial ? "oficial" : place.category;
+          const cityTagHtml = state.selectedCity === "both"
+            ? `<span class="city-pill-tag">${place.cityTag}</span>`
+            : "";
 
           return `
             <article class="place-card ${place.isOfficial ? "official-card" : ""}">
               <div class="place-top">
                 <div class="place-badges">
-                  <span class="type-tag ${tagClass}">${place.badgeText}</span>
+                  <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:center;">
+                    <span class="type-tag ${tagClass}">${place.badgeText}</span>
+                    ${cityTagHtml}
+                  </div>
                   ${badgeHtml}
                 </div>
                 <h3 class="place-name">${place.name}</h3>
@@ -1852,27 +2130,32 @@
         dom.calcRateSelect.innerHTML = "";
 
         state.computedPlaces.forEach((place) => {
+          const shortName = place.name.split("(")[0].trim();
+          const citySuffix = state.selectedCity === "both" ? ` [${place.cityTag}]` : "";
+
           const optBuy = document.createElement("option");
           optBuy.value = `${place.id}|buy`;
-          optBuy.textContent = `${place.name.split("(")[0].trim()} — Compra (${formatMXN(place.buyPrice)})`;
+          optBuy.textContent = `${shortName}${citySuffix} — Compra (${formatMXN(place.buyPrice)})`;
           dom.calcRateSelect.appendChild(optBuy);
 
           const optSell = document.createElement("option");
           optSell.value = `${place.id}|sell`;
-          optSell.textContent = `${place.name.split("(")[0].trim()} — Venta (${formatMXN(place.sellPrice)})`;
+          optSell.textContent = `${shortName}${citySuffix} — Venta (${formatMXN(place.sellPrice)})`;
           dom.calcRateSelect.appendChild(optSell);
         });
 
         if (previousVal && [...dom.calcRateSelect.options].some((o) => o.value === previousVal)) {
           dom.calcRateSelect.value = previousVal;
         } else {
-          dom.calcRateSelect.value = "al-cambio|buy";
+          const defaultCommercial = state.computedPlaces.find((p) => !p.isOfficial) || state.computedPlaces[0];
+          dom.calcRateSelect.value = `${defaultCommercial.id}|buy`;
         }
       }
 
       function getSelectedCalcRate() {
-        const [placeId, side] = (dom.calcRateSelect.value || "al-cambio|buy").split("|");
-        const place = state.computedPlaces.find((p) => p.id === placeId) || state.computedPlaces[1];
+        const fallbackId = (state.computedPlaces.find((p) => !p.isOfficial) || state.computedPlaces[0]).id;
+        const [placeId, side] = (dom.calcRateSelect.value || `${fallbackId}|buy`).split("|");
+        const place = state.computedPlaces.find((p) => p.id === placeId) || state.computedPlaces[0];
         return side === "sell" ? place.sellPrice : place.buyPrice;
       }
 
@@ -1919,13 +2202,13 @@
 
           render() {
             const period = state.chartPeriods[key];
-            const dataset = HISTORICAL_DATA[key][period];
+            const dataset = state.activeHistorical[key][period];
+            const cityLabel = CITY_METADATA[state.selectedCity].shortLabel;
 
             // Actualizar subtítulo y barra de estadísticas
             subtitleEl.textContent = period === "week"
-              ? "Últimos 7 días hábiles • Pesos mexicanos por dólar"
-              : "Cierre mensual 2026 (12 meses) • Pesos mexicanos por dólar";
-
+              ? `Últimos 7 días hábiles (${cityLabel}) • Pesos mexicanos por dólar`
+              : `Cierre mensual 2026 (${cityLabel}) • Pesos mexicanos por dólar`;
             const values = dataset.map((d) => d.value);
             const minVal = Math.min(...values);
             const maxVal = Math.max(...values);
@@ -2177,6 +2460,21 @@
       }
 
       function bindEvents() {
+        // Selector de Ciudad (Saltillo / Monterrey / Ambas)
+        dom.cityBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetCity = btn.dataset.city;
+            if (targetCity === state.selectedCity) return;
+
+            dom.cityBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            state.selectedCity = targetCity;
+
+            refreshCityView();
+            showToast(`Plaza cambiada a: ${CITY_METADATA[targetCity].label}`);
+          });
+        });
+
         // Botón Actualizar
         dom.btnRefresh.addEventListener("click", () => {
           fetchLiveExchangeRate(true);
@@ -2253,12 +2551,7 @@
       window.addEventListener("DOMContentLoaded", () => {
         initCharts();
         bindEvents();
-        recalculatePlaces();
-        updateKPIs();
-        populateCalculatorOptions();
-        recalculateFromUsd();
-        renderPlaces();
-        drawAllCharts();
+        refreshCityView();
         fetchLiveExchangeRate(false);
         setupAutoRefresh();
       });
