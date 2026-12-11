@@ -1,11 +1,36 @@
-# Super Curling 16-bit (PWA)
+# Portafolio personal — Daniel Hernández
 
-Juego de curling 2D con estética de consola de 16 bits. Instalable y jugable sin conexión.
+Sitio web personal estático, responsivo y sin dependencias externas.
 
-## Publicar en GitHub Pages
-1. Sube todo el contenido de esta carpeta a la raíz de un repositorio público.
-2. Settings → Pages → Deploy from a branch → rama `main`, carpeta `/ (root)`.
-3. Abre `https://TU-USUARIO.github.io/NOMBRE-REPO/`.
+## Estructura
 
-Para probar en local (HTTPS o localhost): `python3 -m http.server 8000` y abre http://localhost:8000
-Si cambias algún archivo, sube el número de `CACHE_NAME` en `service-worker.js` para que se actualice.
+```
+portafolio/
+├── index.html        Contenido y secciones
+├── css/styles.css    Tema azul oscuro, diseño responsivo y animaciones
+└── js/main.js        Menú móvil, navegación activa y animaciones al hacer scroll
+```
+
+## Cómo verlo
+
+Abre `index.html` directamente en el navegador o sirve la carpeta:
+
+```bash
+cd portafolio
+python3 -m http.server 8080
+```
+
+Luego visita <http://localhost:8080>.
+
+## Personalización rápida
+
+- **Colores:** variables en `:root` al inicio de `css/styles.css`.
+- **Textos:** directamente en `index.html`.
+- **Enlaces de contacto:** busca `linkedin.com` y `github.io` en `index.html`.
+
+## Accesibilidad y rendimiento
+
+- HTML semántico, enlace para saltar al contenido y estados de foco visibles.
+- Menú móvil con `aria-expanded`, cierre con `Escape` y clic fuera.
+- Respeta `prefers-reduced-motion`.
+- Sin fuentes, imágenes ni scripts remotos: funciona sin conexión.

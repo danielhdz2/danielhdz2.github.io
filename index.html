@@ -1,19 +1,352 @@
-<h1 align="center">Hola 👋, Soy Daniel Hernández</h1>
-<h3 align="center">Autodidacta/Docente/freelancer/Dev</h3>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel Hernández | Docente, autodidacta y desarrollador</title>
+  <meta name="description" content="Sitio personal de Daniel Hernández: docente en UNEA y UVM, autodidacta y freelancer. Aprendiendo Python, Django, Flask, Linux y desarrollo web.">
+  <meta name="theme-color" content="#050b18">
+  <meta property="og:title" content="Daniel Hernández | Docente, autodidacta y desarrollador">
+  <meta property="og:description" content="Docente en UNEA y UVM. Aprendiendo Python, Linux y desarrollo web.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1a33'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%234dd4ff' text-anchor='middle'%3EDH%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-- Soy docente **UNEA y UVM**
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Daniel Hernández, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">DH</span>
+        <span class="brand-name">Daniel Hernández</span>
+      </a>
 
-- Me gustaría aprender en Python: **Django y Flask**
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menú">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
 
-- Interesado en aprender: **Ciencia de datos, Bash, Linux, Python**
+      <nav id="primary-nav" class="nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-- Quiero desarrollar web: **HTML5, CSS3, JS**
+  <main id="contenido">
 
-- En Linux aprender: **Bash y uso generar del SO**
+    <!-- Hero -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Docente · Autodidacta · Freelancer · Dev</p>
+          <h1 id="hero-title">
+            Hola <span class="wave" aria-hidden="true">👋</span>, soy
+            <span class="text-gradient">Daniel Hernández</span>
+          </h1>
+          <p class="hero-lead">
+            Docente en <strong>UNEA</strong> y <strong>UVM</strong>. Me gusta compartir lo que aprendo
+            y construir cosas para la web. Actualmente exploro <strong>Python</strong>,
+            <strong>Linux</strong> y el desarrollo front-end.
+          </p>
 
-- Experiencia básica en Linux: **Ubuntu y Fedora**
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacto">
+              Hablemos
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="https://danielhdz2.github.io/1.html" target="_blank" rel="noopener noreferrer">
+              Ver GitHub
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7M8 7h9v9"/>
+              </svg>
+            </a>
+          </div>
 
+          <ul class="hero-tags" aria-label="Datos rápidos">
+            <li>UNEA</li>
+            <li>UVM</li>
+            <li>Freelancer</li>
+            <li>México</li>
+          </ul>
+        </div>
 
-<h3>Me puedes contactar por medio de:</h3>
-<h3><a href="https://www.linkedin.com/in/daniel-hern%C3%A1ndez-935877187/">LinkedIn</a></h3>
-<h3><a href="https://danielhdz2.github.io/1.html">GitHub</a></h3>
+        <div class="hero-visual">
+          <div class="monogram-card" aria-hidden="true">
+            <span class="ring ring-1"></span>
+            <span class="ring ring-2"></span>
+            <span class="monogram">DH</span>
+            <span class="float-chip float-chip-1">Python</span>
+            <span class="float-chip float-chip-2">Linux</span>
+            <span class="float-chip float-chip-3">Web</span>
+            <span class="status-pill"><span class="status-dot"></span> Aprendiendo y enseñando</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre mí -->
+    <section id="sobre-mi" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p class="eyebrow">Sobre mí</p>
+            <h2 id="about-title">Enseñar, aprender y construir</h2>
+            <p>
+              Soy Daniel Hernández, docente en <strong>UNEA</strong> y <strong>UVM</strong>, y
+              freelancer. Disfruto explicar ideas complejas de forma sencilla y acompañar a otras
+              personas en su proceso de aprendizaje.
+            </p>
+            <p>
+              Soy autodidacta por naturaleza: aprendo leyendo, practicando y equivocándome. Hoy mi
+              camino pasa por <strong>Python</strong> (Django y Flask), <strong>Linux</strong> y el
+              desarrollo web con <strong>HTML5, CSS3 y JavaScript</strong>. Mi siguiente meta es la
+              <strong>ciencia de datos</strong>.
+            </p>
+            <p class="about-quote">
+              “Enseñar es la mejor forma de seguir aprendiendo.”
+            </p>
+          </div>
+
+          <ul class="facts">
+            <li class="fact reveal">
+              <span class="fact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10 12 5 2 10l10 5 10-5Z"/>
+                  <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+                  <path d="M22 10v6"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Docencia</h3>
+                <p>Acompaño a estudiantes en UNEA y UVM.</p>
+              </div>
+            </li>
+            <li class="fact reveal">
+              <span class="fact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="7" width="18" height="13" rx="2"/>
+                  <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  <path d="M3 12h18"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Freelancer</h3>
+                <p>Proyectos web con trato cercano y directo.</p>
+              </div>
+            </li>
+            <li class="fact reveal">
+              <span class="fact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22v-7"/>
+                  <path d="M12 15c-4 0-7-2.7-7-7 0-2.2.8-4.2 2-5 1.6 1.4 3.2 3.6 3.6 6.2"/>
+                  <path d="M12 15c4 0 7-2.7 7-7 0-2.2-.8-4.2-2-5-1.6 1.4-3.2 3.6-3.6 6.2"/>
+                </svg>
+              </span>
+              <div>
+                <h3>Autodidacta</h3>
+                <p>Aprendizaje constante, sin pausa.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="section" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Habilidades</p>
+          <h2 id="skills-title">Lo que sé y lo que estoy aprendiendo</h2>
+          <p class="section-lead">
+            Un mapa honesto de mi recorrido: herramientas que uso, tecnologías que estudio y lo
+            que viene después.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m8 9-4 3 4 3"/>
+                  <path d="m16 9 4 3-4 3"/>
+                  <path d="m13 5-2 14"/>
+                </svg>
+              </span>
+              <span class="skill-level level-practice">En práctica</span>
+            </div>
+            <h3>Desarrollo web</h3>
+            <p>Interfaces responsivas y accesibles, construidas desde cero con estándares web.</p>
+            <ul class="tags">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>Responsive</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 17l5-5-5-5"/>
+                  <path d="M12 19h8"/>
+                </svg>
+              </span>
+              <span class="skill-level level-learning">Aprendiendo</span>
+            </div>
+            <h3>Python</h3>
+            <p>Mi siguiente lenguaje a dominar, con la meta puesta en frameworks web.</p>
+            <ul class="tags">
+              <li>Python</li>
+              <li>Django</li>
+              <li>Flask</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="14" rx="2"/>
+                  <path d="M7 7l2.5 2.5L7 12"/>
+                  <path d="M12 12h5"/>
+                  <path d="M8 21h8M12 17v4"/>
+                </svg>
+              </span>
+              <span class="skill-level level-basic">Básico</span>
+            </div>
+            <h3>Linux</h3>
+            <p>Uso general del sistema, terminal y automatización con scripts de Bash.</p>
+            <ul class="tags">
+              <li>Bash</li>
+              <li>Ubuntu</li>
+              <li>Fedora</li>
+              <li>Terminal</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20V10"/>
+                  <path d="M10 20V4"/>
+                  <path d="M16 20v-7"/>
+                  <path d="M22 20H2"/>
+                </svg>
+              </span>
+              <span class="skill-level level-next">Próximo objetivo</span>
+            </div>
+            <h3>Ciencia de datos</h3>
+            <p>El área que quiero explorar para convertir datos en decisiones y aprendizaje.</p>
+            <ul class="tags">
+              <li>Datos</li>
+              <li>Análisis</li>
+              <li>Visualización</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="roadmap reveal">
+          <div class="roadmap-head">
+            <p class="eyebrow">Mi ruta</p>
+            <h3>Aprendizaje en tres pasos</h3>
+          </div>
+          <ol class="roadmap-list">
+            <li>
+              <span class="roadmap-num" aria-hidden="true">01</span>
+              <div>
+                <h4>Ahora</h4>
+                <p>Python con Django y Flask; Linux con Bash y uso general del sistema.</p>
+              </div>
+            </li>
+            <li>
+              <span class="roadmap-num" aria-hidden="true">02</span>
+              <div>
+                <h4>En paralelo</h4>
+                <p>Desarrollo web con HTML5, CSS3 y JavaScript, cuidando el diseño responsivo.</p>
+              </div>
+            </li>
+            <li>
+              <span class="roadmap-num" aria-hidden="true">03</span>
+              <div>
+                <h4>Después</h4>
+                <p>Ciencia de datos y proyectos full stack que unan todo lo aprendido.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <p class="eyebrow">Contacto</p>
+            <h2 id="contact-title">¿Platicamos de un proyecto?</h2>
+            <p>
+              Estoy abierto a colaboraciones, proyectos freelance y oportunidades de docencia.
+              Escríbeme por cualquiera de estos medios.
+            </p>
+          </div>
+
+          <div class="contact-links">
+            <a class="contact-link" href="https://www.linkedin.com/in/daniel-hern%C3%A1ndez-935877187/" target="_blank" rel="noopener noreferrer">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/>
+                </svg>
+              </span>
+              <span class="contact-text">
+                <strong>LinkedIn</strong>
+                <small>Conecta conmigo</small>
+              </span>
+              <svg class="contact-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7M8 7h9v9"/>
+              </svg>
+            </a>
+
+            <a class="contact-link" href="https://danielhdz2.github.io/1.html" target="_blank" rel="noopener noreferrer">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.5 11.5 0 0 1 3-.405c1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                </svg>
+              </span>
+              <span class="contact-text">
+                <strong>GitHub</strong>
+                <small>Mira lo que estoy construyendo</small>
+              </span>
+              <svg class="contact-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7M8 7h9v9"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Daniel Hernández. Docente, autodidacta y desarrollador.</p>
+      <p class="footer-note">Hecho con HTML, CSS y JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
