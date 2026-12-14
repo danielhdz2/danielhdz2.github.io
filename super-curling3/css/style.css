@@ -577,7 +577,11 @@ body {
   box-shadow: inset -3px -3px 0 rgba(0,0,0,.35), 2px 2px 0 rgba(0,0,0,.4);
   transform: rotate(-14deg);
 }
-.sc-action-b { transform: rotate(-14deg) translateY(12px); }
+.sc-action-b {
+  position: relative;
+  z-index: 2;
+  transform: rotate(-14deg) translateY(-24px);
+}
 .sc-action-btn.is-held { background: var(--gb-dark); color: var(--gb-screen); }
 
 /* ---------- Modales (guardar / cargar) ---------------------------------- */
