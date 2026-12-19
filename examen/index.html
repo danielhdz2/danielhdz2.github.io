@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3f51b5">
+  <meta name="description" content="WebApp de exámenes IA-Zero para bachillerato UVM.">
+  <title>IA-Zero · Examen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">IA</span><span>IA-Zero</span></div>
+      <h1 id="exam-titulo">Examen</h1>
+      <p class="subtitulo" id="exam-materia"></p>
+      <p class="subtitulo" id="exam-tema"></p>
+      <p class="descripcion" id="exam-descripcion"></p>
+    </header>
+
+    <main>
+      <!-- Pantalla 1: identificación -->
+      <section id="pantalla-inicio" class="pantalla activa" aria-labelledby="titulo-inicio">
+        <div class="card">
+          <h2 id="titulo-inicio">Datos del alumno</h2>
+          <p class="ayuda">Escribe tu nombre completo y tu salón o grupo para comenzar.</p>
+          <div id="bloque-regla" class="regla" hidden>
+            <span class="regla-titulo">Regla de clase</span>
+            <p id="regla-local"></p>
+          </div>
+          <form id="form-identificacion" novalidate>
+            <div id="campos-identificacion" class="campos"></div>
+            <p id="error-identificacion" class="mensaje-error" role="alert" aria-live="assertive"></p>
+            <button type="submit" class="btn btn-primary btn-block">Comenzar examen</button>
+          </form>
+          <p id="aviso-config" class="aviso" role="status" aria-live="polite" hidden></p>
+        </div>
+      </section>
+
+      <!-- Pantalla 2: preguntas -->
+      <section id="pantalla-examen" class="pantalla" aria-labelledby="titulo-examen" hidden>
+        <div class="barra-superior">
+          <div>
+            <h2 id="titulo-examen">Preguntas</h2>
+            <p class="ayuda">Selecciona la mejor respuesta. Puedes usar Tab y las flechas del teclado.</p>
+          </div>
+          <div class="contador" id="contador" role="status" aria-live="polite">1 de 10</div>
+        </div>
+        <div class="progreso" aria-hidden="true"><div class="progreso-barra" id="barra-progreso"></div></div>
+        <p id="mensaje-limite" class="aviso-limite" aria-live="polite"></p>
+        <form id="form-examen" novalidate>
+          <div id="lista-preguntas" class="lista-preguntas"></div>
+          <p id="error-examen" class="mensaje-error" role="alert" aria-live="assertive"></p>
+          <div class="acciones">
+            <button type="submit" class="btn btn-primary btn-block" id="btn-enviar">Enviar respuestas</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Pantalla 3: confirmación -->
+      <section id="pantalla-final" class="pantalla" aria-labelledby="titulo-final" hidden>
+        <div class="card card-final">
+          <div class="check" aria-hidden="true">&#10003;</div>
+          <h2 id="titulo-final">Listo</h2>
+          <p id="mensaje-final" class="mensaje-final" role="status" aria-live="polite"></p>
+          <p id="puntaje-final" class="puntaje" hidden></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Estado de carga: se muestra al enviar -->
+  <div id="estado-carga" class="overlay" role="status" aria-live="polite" hidden>
+    <div class="caja-carga">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Enviando respuestas&hellip;</p>
+    </div>
+  </div>
+
+  <!-- El puente de configuración DEBE cargarse antes que app.js (funciona con file://) -->
+  <script src="examen-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
