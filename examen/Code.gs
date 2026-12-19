@@ -32,16 +32,16 @@ const SHEET_NAME = 'Respuestas';
  * AJUSTAR ESTOS VALORES al publicar; el cliente nunca es fuente de verdad.
  */
 const RESPUESTAS_CORRECTAS = {
-  P1: ['A'],       // single
-  P2: ['A'],       // single
+  P1: ['C'],       // single
+  P2: ['B'],       // single
   P3: ['A'],       // single
-  P4: ['A', 'B'],  // double
-  P5: ['A'],       // single
-  P6: ['A'],       // single
+  P4: ['A', 'C'],  // double
+  P5: ['B'],       // single
+  P6: ['C'],       // single
   P7: ['A'],       // single
-  P8: ['A', 'C'],  // double
-  P9: ['A'],       // single
-  P10: ['A', 'C']  // double
+  P8: ['B', 'C'],  // double
+  P9: ['C'],       // single
+  P10: ['A', 'B']  // double
 };
 
 // Orden EXACTO de columnas (CONTRATO.md apartado 4): 4 + 10 + 10 + 2 = 26.

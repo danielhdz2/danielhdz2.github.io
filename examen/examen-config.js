@@ -5,7 +5,7 @@ window.EXAMEN = {
     "materia": "Informática 2",
     "tema": "Certificación Excel 365 en español",
     "descripcion": "Diez reactivos para practicar las funciones y herramientas de Excel 365 tal como las usamos en clase, con el idioma español activo. Siete preguntas tienen una sola respuesta y tres tienen dos.",
-    "regla_local": "En clase trabajamos Excel 365 con el idioma español activo: los nombres de las funciones van en español (`SUMA`, `PROMEDIO`, `BUSCARX`, `SI`, `SI.ERROR`, `CONTAR.SI`) y los argumentos se separan con punto y coma (`;`). El separador decimal es la coma.",
+    "regla_local": "En clase trabajamos Excel 365 con idioma español, pero con convenciones propias del grupo que NO aparecen en la documentación general: (1) los argumentos van separados con punto y coma (`;`) y el separador decimal es la coma; (2) todo promedio o porcentaje se entrega con dos decimales, envolviendo la función en `REDONDEAR(...;2)`; (3) para controlar errores usamos siempre `SI(ESERROR(...);...;...)`, nunca `SI.ERROR`; (4) en una búsqueda, cuando no hay coincidencia, el texto es `Sin dato`; (5) las fechas se muestran con el año de dos dígitos, código `aa`; (6) los números con miles usan el formato `#.##0,00`; (7) al copiar fórmulas fijamos la columna con `$` y dejamos la fila relativa, por ejemplo `$B2`.",
     "version": "1.0"
   },
   "campos_identificacion": [
@@ -29,233 +29,87 @@ window.EXAMEN = {
       "id": "P1",
       "numero": 1,
       "tipo": "single",
-      "enunciado": "En la hoja \"Ventas\" tienes el precio de un artículo en B2 y las cantidades en A2:A10. Quieres poner en C2 el importe y arrastrar la fórmula hasta C10: cada fila debe usar su cantidad, siempre el precio de B2, y si la cantidad es 0 debe verse \"Sin venta\" en lugar de 0. ¿Cómo la escribes?",
+      "enunciado": "En la hoja \"Ventas\" tienes las cantidades en A2:A10 y el precio de cada renglón en la columna B (B2 para la fila 2, B3 para la 3). Escribes C2 como cantidad por precio y vas a copiar la fórmula hacia abajo hasta C10 y una columna a la derecha hasta D10. Si la cantidad es 0 debe verse \"Sin venta\". ¿Cómo escribes C2?",
       "opciones": [
         {
           "clave": "A",
-          "texto": "=SI(A2=0;\"Sin venta\";A2*$B$2)"
-        },
-        {
-          "clave": "B",
           "texto": "=IF(A2=0,\"Sin venta\",A2*$B$2)"
         },
         {
+          "clave": "B",
+          "texto": "=SI(A2=0;\"Sin venta\";A2*B$2)"
+        },
+        {
           "clave": "C",
-          "texto": "=SI(A2=0;\"Sin venta\";A2*B2)"
+          "texto": "=SI(A2=0;\"Sin venta\";$A2*$B2)"
         }
       ],
       "respuestas_correctas": [
-        "A"
+        "C"
       ],
-      "ia_trap_note": "(a) El LLM promedio escribe la opción B: IF con comas, porque casi todos sus ejemplos de condicionales están en inglés; al forzar el español se le cuela la coma y ahí la fórmula marca error. También suele olvidar fijar el precio y se va por la C (=A2*B2), donde B2 se convierte en B3, B4 al arrastrar. (b) El alumno que trabajó en español usa SI con punto y coma y sabe que $B$2 se queda quieto mientras baja la cantidad: por eso =SI(A2=0;\"Sin venta\";A2*$B$2) cumple las tres condiciones a la vez."
+      "ia_trap_note": "(a) El LLM promedio elige A: aplica IF con comas y fija la referencia por completo ($B$2), que es lo que aparece en sus ejemplos, en vez de la convención de clase. (b) Quien vio la regla en clase usa SI con ; y fija solo las columnas ($A2 y $B2), dejando que la fila avance; con el control del 0, solo C cumple."
     },
     {
       "id": "P2",
       "numero": 2,
       "tipo": "single",
-      "enunciado": "En la hoja \"Ventas\" están los códigos de producto en A2:A20 y sus precios en B2:B20. Los códigos no están ordenados. Quieres buscar en D2 el precio del código escrito ahí y que, si no lo encuentra, aparezca la palabra \"No existe\". ¿Qué fórmula conviene?",
+      "enunciado": "En A2:A40 están los códigos y en B2:B40 sus precios, sin ordenar. En D2 escribiste un código; en E2 quieres su precio y, cuando no haya coincidencia, un texto que lo indique. ¿Qué fórmula pones en E2?",
       "opciones": [
         {
           "clave": "A",
-          "texto": "=BUSCARX(D2;A2:A20;B2:B20;\"No existe\")"
+          "texto": "=BUSCARV(D2;A2:B40;2;FALSO)"
         },
         {
           "clave": "B",
-          "texto": "=BUSCARV(D2;A2:B20;2;FALSO)"
+          "texto": "=BUSCARX(D2;A2:A40;B2:B40;\"Sin dato\")"
         },
         {
           "clave": "C",
-          "texto": "=BUSCARX(D2;A2:A20;\"No existe\")"
+          "texto": "=BUSCARX(D2;A2:A40;B2:B40;\"No existe\")"
         }
       ],
       "respuestas_correctas": [
-        "A"
+        "B"
       ],
-      "ia_trap_note": "(a) El LLM promedio saca la opción B por memoria: BUSCARV es la respuesta clásica de sus ejemplos, aunque no da el 'No existe' de forma limpia y obliga a contar columnas por índice; también es común que escriba BUSCARX con solo tres argumentos (opción C), copiando la forma de BUSCARV. (b) El alumno que trabajó en español sabe que BUSCARX recibe el valor buscado, la columna donde buscar, la columna de la que trae el resultado y el texto para cuando no hay coincidencia, todo separado con ; y sin importar que los códigos estén desordenados."
+      "ia_trap_note": "(a) El LLM promedio cae en C: \"No existe\" es el texto que él inventa por sentido común, y algunos eligen A por memoria de BUSCARV; ninguno de los dos aplica el texto acordado en clase. (b) Quien estudió recuerda que en el grupo el texto de búsqueda sin coincidencia es \"Sin dato\", así que elige B con BUSCARX y separadores ;."
     },
     {
       "id": "P3",
       "numero": 3,
       "tipo": "single",
-      "enunciado": "En A2 tienes la calificación de un alumno. En B2 quieres que aparezca \"Excelente\" si sacó 90 o más, \"Aprobado\" si quedó entre 60 y 89, y \"Reprobado\" si bajó de 60. ¿Qué fórmula pones en B2?",
+      "enunciado": "En A2:A10 tienes las diez calificaciones del grupo. En B2 quieres el promedio. ¿Qué fórmula pones en B2?",
       "opciones": [
         {
           "clave": "A",
-          "texto": "=SI(A2>=90;\"Excelente\";SI(A2>=60;\"Aprobado\";\"Reprobado\"))"
+          "texto": "=REDONDEAR(PROMEDIO(A2:A10);2)"
         },
         {
           "clave": "B",
-          "texto": "=SI(A2>=90;\"Excelente\";SI(A2>60;\"Aprobado\";\"Reprobado\"))"
+          "texto": "=PROMEDIO(A2:A10)"
         },
         {
           "clave": "C",
-          "texto": "=IF(A2>=90,\"Excelente\",IF(A2>=60,\"Aprobado\",\"Reprobado\"))"
+          "texto": "=REDONDEAR(PROMEDIO(A2:A10);0)"
         }
       ],
       "respuestas_correctas": [
         "A"
       ],
-      "ia_trap_note": "(a) El LLM promedio elige la opción C porque sus ejemplos de anidamiento están en inglés con IF y comas; cuando intenta hacerlo en español, suele escribir el segundo comparador como >60 y se le cuela el caso exacto de 60. (b) El alumno que estudió en español usa SI con ; y entiende que 'entre 60 y 89' incluye el 60, así que el segundo SI debe ser >=60 (opción A); la opción B deja a quien sacó exactamente 60 como 'Reprobado'."
+      "ia_trap_note": "(a) El LLM promedio responde B: PROMEDIO sin envolver es la salida estándar de su documentación; desconoce que en clase todo promedio se entrega con dos decimales. (b) Quien vio la regla aplica REDONDEAR(...;2): la A. La C redondea a entero, así que no cumple."
     },
     {
       "id": "P4",
       "numero": 4,
       "tipo": "double",
-      "enunciado": "En C2 calculas el costo unitario con =A2/B2, pero varios precios en B2:B10 son 0 y te aparece #DIV/0!. Quieres que en esos casos se vea un guion \"-\" en lugar del error al arrastrar la fórmula. ¿Cuáles dos fórmulas lo logran?",
+      "enunciado": "En C2 calcas A2/B2 y en B2:B10 hay ceros, así que aparece #DIV/0!. ¿Cuáles dos fórmulas cumplen el estilo de clase tal como aparecen?",
       "opciones": [
         {
           "clave": "A",
-          "texto": "=SI.ERROR(A2/B2;\"-\")"
-        },
-        {
-          "clave": "B",
           "texto": "=SI(ESERROR(A2/B2);\"-\";A2/B2)"
         },
         {
-          "clave": "C",
-          "texto": "=IFERROR(A2/B2,\"-\")"
-        }
-      ],
-      "respuestas_correctas": [
-        "A",
-        "B"
-      ],
-      "ia_trap_note": "(a) El LLM promedio señala la opción C: IFERROR es la función que recuerda en inglés y con coma, y muchas veces da por hecho que es la única forma de hacerlo. (b) El alumno que estudió reconoce que en español esa función se llama SI.ERROR y que el guion se separa con ;, y además sabe que ESERROR devuelve VERDADERO o FALSO y permite armar lo mismo con un SI. Por eso A y B atrapan el #DIV/0!, mientras que C no funciona porque esa función no existe escrita así en español."
-    },
-    {
-      "id": "P5",
-      "numero": 5,
-      "tipo": "single",
-      "enunciado": "En la hoja \"Ventas\" tienes las ventas de enero a diciembre en B2:B13. Quieres el total del año en E2 y el promedio mensual en E3. ¿Qué par de fórmulas es correcto?",
-      "opciones": [
-        {
-          "clave": "A",
-          "texto": "Total: =SUMA(B2:B13) y promedio: =PROMEDIO(B2:B13)"
-        },
-        {
           "clave": "B",
-          "texto": "Total: =SUM(B2:B13) y promedio: =AVERAGE(B2:B13)"
-        },
-        {
-          "clave": "C",
-          "texto": "Total: =SUMA(B2:B13) y promedio: =SUMA(B2:B13)/11"
-        }
-      ],
-      "respuestas_correctas": [
-        "A"
-      ],
-      "ia_trap_note": "(a) El LLM promedio escribe la opción B con SUM y AVERAGE, nombres en inglés, y cuando calcula el promedio a mano se le ocurre dividir entre 11 (opción C) por contar mal los meses. (b) El alumno que estudió sabe que en español son SUMA y PROMEDIO y que de enero a diciembre hay 12 celdas (B2:B13), así que PROMEDIO(B2:B13) ya divide entre 12 sin necesidad de escribir la división."
-    },
-    {
-      "id": "P6",
-      "numero": 6,
-      "tipo": "single",
-      "enunciado": "En A2:A50 están los nombres de los vendedores y en B2:B50 el monto de cada venta. Quieres contar cuántas ventas superan los 1000 y, aparte, sumar solo esas ventas. ¿Qué fórmulas usas?",
-      "opciones": [
-        {
-          "clave": "A",
-          "texto": "=CONTAR.SI(B2:B50;\">1000\") y =SUMAR.SI(B2:B50;\">1000\")"
-        },
-        {
-          "clave": "B",
-          "texto": "=COUNTIF(B2:B50,\">1000\") y =SUMIF(B2:B50,\">1000\")"
-        },
-        {
-          "clave": "C",
-          "texto": "=CONTAR.SI(B2:B50;1000) y =SUMAR.SI(B2:B50;1000)"
-        }
-      ],
-      "respuestas_correctas": [
-        "A"
-      ],
-      "ia_trap_note": "(a) El LLM promedio contesta con COUNTIF y SUMIF y coma separadora (opción B) porque son los nombres que aparecen en casi toda su documentación; al intentar traducirlos, a veces deja el criterio como el número 1000 sin el signo > (opción C). (b) El alumno que estudió escribe CONTAR.SI y SUMAR.SI con ; y pone el criterio como texto \">1000\", porque 'mayores a 1000' no es lo mismo que 'iguales a 1000'."
-    },
-    {
-      "id": "P7",
-      "numero": 7,
-      "tipo": "single",
-      "enunciado": "En A2 tienes el valor 1234,5678 (recuerda que aquí la coma es el decimal) y quieres que en B2 se vea redondeado a dos decimales, o sea 1234,57. ¿Qué fórmula escribo?",
-      "opciones": [
-        {
-          "clave": "A",
-          "texto": "=REDONDEAR(A2;2)"
-        },
-        {
-          "clave": "B",
-          "texto": "=ROUND(A2,2)"
-        },
-        {
-          "clave": "C",
-          "texto": "=REDONDEAR(A2;3)"
-        }
-      ],
-      "respuestas_correctas": [
-        "A"
-      ],
-      "ia_trap_note": "(a) El LLM promedio escribe =ROUND(A2,2): función en inglés y coma para separar argumentos, y si pone el número directo usa punto decimal. (b) El alumno que estudió con el idioma español activo usa REDONDEAR, separa los argumentos con ; y deja que la coma sea solo para el decimal, así que REDONDEAR(A2;2) muestra 1234,57. La opción C pide tres decimales y daría 1234,568."
-    },
-    {
-      "id": "P8",
-      "numero": 8,
-      "tipo": "double",
-      "enunciado": "Escribiste 19/12/2026 en A1 y Excel lo tomó como fecha. Quieres que se vea exactamente así: 19-dic-2026. ¿Cuáles dos formas lo consiguen?",
-      "opciones": [
-        {
-          "clave": "A",
-          "texto": "Aplicar el formato personalizado dd-mmm-aaaa a la celda A1"
-        },
-        {
-          "clave": "B",
-          "texto": "Aplicar el formato personalizado dd-mmm-yyyy a la celda A1"
-        },
-        {
-          "clave": "C",
-          "texto": "Escribir en otra celda =TEXTO(A1;\"dd-mmm-aaaa\")"
-        }
-      ],
-      "respuestas_correctas": [
-        "A",
-        "C"
-      ],
-      "ia_trap_note": "(a) El LLM promedio propone la opción B porque recuerda los códigos de formato de Excel en inglés, donde el año se escribe yyyy; en español ese código no se interpreta como año. (b) El alumno que estudió sabe que en español el año es aaaa, que el mes abreviado de diciembre sale como dic y que los argumentos de TEXTO van con ;. Con el formato dd-mmm-aaaa o con =TEXTO(A1;\"dd-mmm-aaaa\") se obtiene 19-dic-2026."
-    },
-    {
-      "id": "P9",
-      "numero": 9,
-      "tipo": "single",
-      "enunciado": "Tienes una tabla de ventas con las columnas Vendedor, Producto y Monto. La vas a poner en una tabla dinámica para una presentación: quieres que los vendedores salgan uno junto a otro, de izquierda a derecha, y abajo el total de dinero de cada uno. Sin escribir fórmulas, ¿qué armas?",
-      "opciones": [
-        {
-          "clave": "A",
-          "texto": "Una tabla dinámica con Vendedor en Columnas y Monto en Valores, resumido con SUMA"
-        },
-        {
-          "clave": "B",
-          "texto": "Una tabla dinámica con Vendedor en Filas y Monto en Valores, resumido con SUMA"
-        },
-        {
-          "clave": "C",
-          "texto": "Una tabla dinámica con Vendedor en Valores y Monto en Columnas, resumido con SUMA"
-        }
-      ],
-      "respuestas_correctas": [
-        "A"
-      ],
-      "ia_trap_note": "(a) El LLM promedio contesta la opción B casi sin leer: en sus ejemplos la categoría siempre va en Filas y el dinero en Valores, así que ignora el detalle de que aquí los vendedores deben salir 'de izquierda a derecha'. La C invierte los dos campos, otro error típico cuando intenta acomodar la presentación. (b) El alumno que leyó con atención entiende que 'de izquierda a derecha' significa Columnas, deja Monto en Valores con SUMA para el total de dinero y elige A. La B seguiría dando los vendedores hacia abajo, no uno junto a otro."
-    },
-    {
-      "id": "P10",
-      "numero": 10,
-      "tipo": "double",
-      "enunciado": "En tu Excel 365 con idioma español activo vas a escribir fórmulas en la hoja \"Ventas\". ¿Cuáles de estas están bien escritas tal como aparecen?",
-      "opciones": [
-        {
-          "clave": "A",
-          "texto": "=SI(A2>100;\"Alto\";\"Bajo\")"
-        },
-        {
-          "clave": "B",
-          "texto": "=SI(A2>100,\"Alto\",\"Bajo\")"
+          "texto": "=SI.ERROR(A2/B2;\"-\")"
         },
         {
           "clave": "C",
@@ -266,7 +120,153 @@ window.EXAMEN = {
         "A",
         "C"
       ],
-      "ia_trap_note": "(a) El LLM promedio da por válida la opción B porque en la mayoría de sus ejemplos los argumentos van separados con coma. (b) El alumno que estudió en español sabe que el separador de argumentos es ; y que la coma queda reservada para los decimales: por eso =SI(A2>100;\"Alto\";\"Bajo\") y =REDONDEAR(PROMEDIO(A2:A10);2) son correctas, mientras que la versión con comas marca error de sintaxis."
+      "ia_trap_note": "(a) El LLM promedio marca A y B: para él SI.ERROR es la forma canónica de atrapar errores y no sabe que en clase está prohibida; pasa por alto la C porque no la asocia con el enunciado. (b) Quien estudió reconoce dos fórmulas del estilo de clase: la A (SI con ESERROR) y la C (promedio con dos decimales). La B, aunque funciona en Excel, no es la convención del grupo."
+    },
+    {
+      "id": "P5",
+      "numero": 5,
+      "tipo": "single",
+      "enunciado": "En A2 tienes 1234567,89. Quieres verlo con separador de miles y dos decimales. ¿Qué formato aplicas?",
+      "opciones": [
+        {
+          "clave": "A",
+          "texto": "#,##0.00"
+        },
+        {
+          "clave": "B",
+          "texto": "#.##0,00"
+        },
+        {
+          "clave": "C",
+          "texto": "0,00"
+        }
+      ],
+      "respuestas_correctas": [
+        "B"
+      ],
+      "ia_trap_note": "(a) El LLM promedio elige A: es el código de formato que sale en casi toda su documentación, con coma de millar y punto decimal; ignora la convención del grupo. (b) Quien vio la regla sabe que en clase el millar va con punto y el decimal con coma: #.##0,00. La C no muestra miles."
+    },
+    {
+      "id": "P6",
+      "numero": 6,
+      "tipo": "single",
+      "enunciado": "En B2:B50 tienes las ventas. Vas a copiar la fórmula del total una columna a la derecha y quieres que siga sumando la columna B. ¿Qué escribes?",
+      "opciones": [
+        {
+          "clave": "A",
+          "texto": "=SUM(B2:B50)"
+        },
+        {
+          "clave": "B",
+          "texto": "=SUMA(B2:B50)"
+        },
+        {
+          "clave": "C",
+          "texto": "=SUMA($B2:$B50)"
+        }
+      ],
+      "respuestas_correctas": [
+        "C"
+      ],
+      "ia_trap_note": "(a) El LLM promedio elige B (o A): escribe SUMA con el rango relativo, sin aplicar la regla de fijar la columna al copiar. (b) Quien estudió aplica $B2:$B50: la columna queda fija en B y la fila sigue siendo relativa, tal como dice la convención del grupo."
+    },
+    {
+      "id": "P7",
+      "numero": 7,
+      "tipo": "single",
+      "enunciado": "En A1 tienes la fecha 19/12/2026. Quieres aplicar un formato personalizado que muestre el día, el mes abreviado y el año. ¿Cuál aplicas?",
+      "opciones": [
+        {
+          "clave": "A",
+          "texto": "dd-mmm-aa"
+        },
+        {
+          "clave": "B",
+          "texto": "dd-mmm-aaaa"
+        },
+        {
+          "clave": "C",
+          "texto": "dd-mmm-yyyy"
+        }
+      ],
+      "respuestas_correctas": [
+        "A"
+      ],
+      "ia_trap_note": "(a) El LLM promedio elige B o C: para él el año se escribe aaaa (o yyyy en inglés); no sabe que en clase se usa el código aa de dos dígitos. (b) Quien vio la regla aplica dd-mmm-aa y obtiene 19-dic-26, tal como se hace en el grupo."
+    },
+    {
+      "id": "P8",
+      "numero": 8,
+      "tipo": "double",
+      "enunciado": "¿Cuáles dos de estas expresiones están bien escritas?",
+      "opciones": [
+        {
+          "clave": "A",
+          "texto": "=PROMEDIO(A2:A10)"
+        },
+        {
+          "clave": "B",
+          "texto": "=REDONDEAR(PROMEDIO(A2:A10);2)"
+        },
+        {
+          "clave": "C",
+          "texto": "Aplicar el formato #.##0,00 a la celda"
+        }
+      ],
+      "respuestas_correctas": [
+        "B",
+        "C"
+      ],
+      "ia_trap_note": "(a) El LLM promedio marca A y B: toma PROMEDIO sin redondear como válida porque es la forma estándar, y no reconoce el formato #.##0,00 del grupo. (b) Quien estudió descarta A (todo promedio va con dos decimales) y elige B y C, las dos que siguen las convenciones del grupo."
+    },
+    {
+      "id": "P9",
+      "numero": 9,
+      "tipo": "single",
+      "enunciado": "Resumes una tabla de ventas en una tabla dinámica: quieres el total de dinero de cada vendedor y un formato de números grandes con separador de miles y dos decimales. ¿Qué armas?",
+      "opciones": [
+        {
+          "clave": "A",
+          "texto": "Vendedor en Columnas, Monto en Valores con SUMA y formato #,##0.00"
+        },
+        {
+          "clave": "B",
+          "texto": "Vendedor en Filas, Monto en Valores con SUMA y formato #.##0,00"
+        },
+        {
+          "clave": "C",
+          "texto": "Vendedor en Columnas, Monto en Valores con SUMA y formato #.##0,00"
+        }
+      ],
+      "respuestas_correctas": [
+        "C"
+      ],
+      "ia_trap_note": "(a) El LLM promedio elige A: acierta en poner Vendedor en Columnas pero aplica el formato de miles inglés #,##0.00, que no es el del grupo; B además deja los vendedores hacia abajo. (b) Quien estudió junta las dos convenciones: Columnas para comparar de izquierda a derecha y formato #.##0,00 para los números grandes. Solo C cumple."
+    },
+    {
+      "id": "P10",
+      "numero": 10,
+      "tipo": "double",
+      "enunciado": "¿Cuáles dos fórmulas están bien escritas?",
+      "opciones": [
+        {
+          "clave": "A",
+          "texto": "=SI(A2>100;\"Alto\";\"Bajo\")"
+        },
+        {
+          "clave": "B",
+          "texto": "=SI(ESERROR(A2/B2);\"-\";A2/B2)"
+        },
+        {
+          "clave": "C",
+          "texto": "=SI.ERROR(A2/B2;\"-\")"
+        }
+      ],
+      "respuestas_correctas": [
+        "A",
+        "B"
+      ],
+      "ia_trap_note": "(a) El LLM promedio marca A y C: reconoce SI.ERROR como la forma estándar de controlar errores y no sabe que en clase se prefiere SI(ESERROR(...)). (b) Quien vio la regla elige A (SI con ;) y B (SI con ESERROR), y descarta C por no ser la convención del grupo."
     }
   ]
 };

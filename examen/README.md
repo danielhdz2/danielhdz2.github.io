@@ -35,13 +35,16 @@ español la resuelve con naturalidad.
 
 La convención de clase (declarada en `config.regla_local`) es la clave:
 
-> En clase trabajamos Excel 365 con el idioma español activo: las funciones van en
-> español (`SUMA`, `BUSCARX`, `SI`, `SI.ERROR`, `CONTAR.SI`) y los argumentos se
-> separan con punto y coma (`;`). El separador decimal es la coma.
+> En clase trabajamos Excel 365 con idioma español, pero con convenciones propias
+> del grupo: `;` entre argumentos y coma decimal; promedios con dos decimales
+> (`REDONDEAR(...;2)`); errores con `SI(ESERROR(...))`; texto `Sin dato` en
+> búsquedas; fechas con año de dos dígitos (`aa`); números grandes con `#.##0,00`;
+> al copiar, columna fija con `$` y fila relativa (`$B2`).
 
-Un LLM responde por defecto con `SUM`, `IF`, `IFERROR`, `VLOOKUP` y comas. Cada
-reactivo incluye esa respuesta "de alucinación segura" como distractor y exige
-leer con atención una condición (por ejemplo, que "entre 60 y 89" incluye el 60).
+Un LLM responde con la documentación general de Excel (`SUMA` sin redondear,
+`SI.ERROR`, `aaaa`, `#,##0.00`, rangos relativos, "No existe"). Cada reactivo
+incluye esa respuesta estándar como distractor; solo quien vio la regla en clase
+reconoce la convención del grupo.
 La nota interna `ia_trap_note` explica el mecanismo de cada pregunta; **no se
 muestra al alumno**.
 

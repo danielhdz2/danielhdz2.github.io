@@ -131,10 +131,14 @@ Total: 4 + 10 + 10 + 2 = **26 columnas**.
 
 ## 6. Regla local del examen (para `[a]`)
 
-> En clase trabajamos Excel 365 con el idioma español activo: los nombres de las
-> funciones van en español (`SUMA`, `PROMEDIO`, `BUSCARX`, `SI`, `SI.ERROR`,
-> `CONTAR.SI`) y los argumentos se separan con punto y coma (`;`). El separador
-> decimal es la coma.
+> En clase trabajamos Excel 365 con idioma español, pero con convenciones propias
+> del grupo: `;` entre argumentos y coma decimal; promedios con dos decimales
+> (`REDONDEAR(...;2)`); errores con `SI(ESERROR(...))`; texto `Sin dato` en
+> búsquedas; fechas con año de dos dígitos (`aa`); números grandes con `#.##0,00`;
+> al copiar, columna fija con `$` y fila relativa (`$B2`).
 
-Los LLM tienden a responder con `SUM`, `VLOOKUP`/`XLOOKUP`, `IFERROR`, comas como
-separador y punto decimal. Esa discrepancia es el mecanismo IA-Zero.
+Los LLM tienden a responder con la documentación general: `SUMA` sin redondear,
+`SI.ERROR`, `aaaa`, `#,##0.00`, rangos relativos y "No existe". Esa discrepancia
+entre la convención de clase y la respuesta estándar es el mecanismo IA-Zero.
+El enunciado NUNCA debe revelar la convención; solo `config.regla_local` (visible
+en la UI para el alumno) la contiene.
